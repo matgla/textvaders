@@ -1,6 +1,6 @@
 CC ?= armv8m-tcc
-CFLAGS = -fPIE -fpie -g -mcpu=cortex-m33 -fvisibility=hidden -I../../rootfs/usr/include
-LDFLAGS = -fpie -fPIE -fvisibility=hidden -g -L../../rootfs/lib -Wl,-Ttext=0x0 -Wl,-section-alignment=0x4 -lncurses 
+CFLAGS = -fPIE -fpie $(ROOTFS_DEBUG_CFLAGS) -mcpu=cortex-m33 -fvisibility=hidden -I../../rootfs/usr/include
+LDFLAGS = -fpie -fPIE -fvisibility=hidden $(ROOTFS_DEBUG_CFLAGS) -L../../rootfs/lib -Wl,-Ttext=0x0 -Wl,-section-alignment=0x4 -lncurses 
 SRCS = $(wildcard *.c)
 OBJS = $(patsubst %.c, build/%.o, $(SRCS))
 
