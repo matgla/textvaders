@@ -1,4 +1,4 @@
-CC ?= armv8m-tcc
+CC ?= armv8m-yasc
 CFLAGS = -fPIE -fpie $(ROOTFS_DEBUG_CFLAGS) -mcpu=cortex-m33 -fvisibility=hidden -I../../rootfs/usr/include
 # build_rootfs.sh's optimisation level (-O2), as every other module takes it.
 CFLAGS += $(ROOTFS_OPT_CFLAGS)
